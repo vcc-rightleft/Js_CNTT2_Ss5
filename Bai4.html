@@ -1,0 +1,124 @@
+<script>
+  let bookId = [];
+  let bookName = [];
+  let bookInfor = [];
+  let updateBook;
+  let updateChoice;
+  let quantity = +prompt(
+    "Có bao nhiêu cuốn sách cần kiểm tra tình trạng hôm nay?",
+  );
+  for (let i = 0; i < quantity; i++) {
+    let addBookID = prompt(`Nhập mã sách thứ ${i + 1}:`);
+    bookId.push(addBookID);
+    let addBookName = prompt(`Nhập tên sách thứ ${i + 1}:`);
+    bookName.push(addBookName);
+    let statusChoice = +prompt(`Nhập tình trạng sách ${addBookName}:
+    1 - Hỏng nhẹ
+    2 - Hỏng nặng
+    3 - Cần sửa gấp`);
+    if (statusChoice === 1) {
+      bookInfor.push("Hỏng nhẹ");
+    } else if (statusChoice === 2) {
+      bookInfor.push("Hỏng nặng");
+    } else if (statusChoice === 3) {
+      bookInfor.push("Cần sửa gấp");
+    } else {
+      bookInfor.push("Không xác định");
+    }
+  }
+
+  while (true) {
+    console.log(`Danh sách hiện tại (${bookId.length} cuốn):`);
+    for (let i = 0; i < bookId.length; i++) {
+      console.log(`${i + 1}. ${bookId[i]} - ${bookName[i]} - ${bookInfor[i]}`);
+    }
+
+    updateChoice = +prompt(`Menu Chế Độ Chỉnh Sửa 
+    1. Sửa tình trạng một cuốn sách
+    2. Loại bỏ (xóa) một cuốn sách khỏi danh sách
+    0. Kết thúc và in báo cáo cuối`);
+
+    if (updateChoice === 0) {
+      let fixedCount = 0;
+      let discardedCount = 0;
+      for (let i = 0; i < bookInfor.length; i++) {
+        if (bookInfor[i] === "Đã sửa xong") fixedCount++;
+        if (bookInfor[i] === "Loại bỏ") discardedCount++;
+      }
+      console.log(`--- BÁO CÁO CUỐI ---
+Tổng số sách còn lại: ${bookId.length}
+Số sách "Đã sửa xong": ${fixedCount}
+Số sách "Loại bỏ": ${discardedCount}
+Danh sách các sách còn lại:`);
+      for (let i = 0; i < bookId.length; i++) {
+        console.log(
+          `${i + 1}. ${bookId[i]} - ${bookName[i]} - ${bookInfor[i]}`,
+        );
+      }
+      break;
+    }
+
+    switch (updateChoice) {
+      case 1:
+        let updateBookID = prompt("Nhập mã sách cần sửa:");
+        let foundIndex = -1;
+        for (let i = 0; i < bookId.length; i++) {
+          if (bookId[i] == updateBookID) {
+            foundIndex = i;
+            break;
+          }
+        }
+
+        if (foundIndex !== -1) {
+          let statusChoice =
+            +prompt(`Tìm thấy sách "${bookName[foundIndex]}". Chọn tình trạng mới:
+          1. Hỏng nhẹ
+          2. Hỏng nặng
+          3. Cần sửa gấp
+          4. Đã sửa xong
+          5. Loại bỏ`);
+
+          if (statusChoice === 1) bookInfor[foundIndex] = "Hỏng nhẹ";
+          else if (statusChoice === 2) bookInfor[foundIndex] = "Hỏng nặng";
+          else if (statusChoice === 3) bookInfor[foundIndex] = "Cần sửa gấp";
+          else if (statusChoice === 4) bookInfor[foundIndex] = "Đã sửa xong";
+          else if (statusChoice === 5) bookInfor[foundIndex] = "Loại bỏ";
+
+          alert("Cập nhật thành công!");
+        } else {
+          alert("Không tìm thấy mã sách!");
+        }
+        break;
+      case 2:
+        let deleteBookID = prompt("Nhập mã sách cần xóa:");
+        let deleteIndex = -1;
+        for (let i = 0; i < bookId.length; i++) {
+          if (bookId[i] == deleteBookID) {
+            deleteIndex = i;
+            break;
+          }
+        }
+
+        if (deleteIndex !== -1) {
+          bookId.splice(deleteIndex, 1);
+          bookName.splice(deleteIndex, 1);
+          bookInfor.splice(deleteIndex, 1);
+          alert("Đã xóa sách thành công.");
+        } else {
+          alert("Không tìm thấy mã sách!");
+        }
+        break;
+      case 0:
+        console.log(`Danh sách hiện tại (${bookId.length} cuốn):`);
+        for (let i = 0; i < bookId.length; i++) {
+          console.log(
+            `${i + 1}. ${bookId[i]} - ${bookName[i]} - ${bookInfor[i]}`,
+          );
+        }
+        break;
+      default:
+        alert("Dữ liệu không hợp lệ");
+        break;
+    }
+  }
+</script>

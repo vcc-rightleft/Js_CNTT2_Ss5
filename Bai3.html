@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let booksId=[];
+    let booksName=[];
+    let inventoryQuantity=[];
+    let addBooksId;
+    let addBooksName;
+    let addInventoryQuantity;
+    let cout=0;
+    let save=[];
+    let quantity=+prompt("Co bao nhieu loai sach can kiem tra bo sung hom nay")
+    for (let index = 0; index < quantity; index++) {
+      addBooksId=prompt("Nhap ma sach")
+      addBooksName=prompt("Nhap ten sach")
+      addInventoryQuantity=prompt("Nhap so luong con trong kho")
+      booksId.push(addBooksId)
+      booksName.push(addBooksName)
+      inventoryQuantity.push(addInventoryQuantity)
+    }
+    console.log("Danh sach sach can xem xet bo sung");
+    for(let i=0;i<quantity;i++){
+      console.log(`${i+1}. Mã ${booksId[i]} - Tên: ${booksName[i]} - Còn: ${inventoryQuantity[i]}`);
+      if(inventoryQuantity[i]==0){
+        cout++;
+        save.push(booksId[i])
+      }
+
+    }
+    console.log(`Số sách có tồn kho ${quantity} : ${booksId.length} loại
+    Các mã sách đã hết hàng: ${cout} bản : ${save} `);
+    
+  </script>
+</body>
+</html>

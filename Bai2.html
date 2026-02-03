@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let traSach=[];
+    let add;
+    let input=+prompt("Hom nay co bao nhieu cuon sach bi tra muon")
+    for (let index = 0; index < input; index++) {
+      add=prompt(`Nhap ten cuon sach thu ${index}`)
+      traSach.push(add)
+    }
+    console.log(`Tong so sach da muon la: ${input}
+Danh sach sach bi tra muon:`);
+    for (let index = 0; index < traSach.length; index++) {
+      console.log(`${index+1}-${traSach[index]}`);
+      
+      
+    }
+  </script>
+</body>
+</html>
